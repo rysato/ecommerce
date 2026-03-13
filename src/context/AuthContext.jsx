@@ -9,9 +9,7 @@ export const AuthProvider = ({ children }) => {
 
   const signup = (email, password) => {
     const users = JSON.parse(localStorage.getItem("users")) || [];
-    if (users.find((u) => u.email === email))
-      return { success: false, error: "Email already exists" };
-
+    if (users.find(u => u.email === email)) return { success: false, error: "Email já existe" };
     users.push({ email, password });
     localStorage.setItem("users", JSON.stringify(users));
     localStorage.setItem("currentUserEmail", email);
@@ -21,12 +19,7 @@ export const AuthProvider = ({ children }) => {
 
   const login = (email, password) => {
     const users = JSON.parse(localStorage.getItem("users")) || [];
-    const foundUser = users.find(
-      (u) => u.email === email && u.password === password
-    );
-    if (!foundUser)
-      return { success: false, error: "Invalid email or password" };
-
+    if (!users.find(u => u.email === email && u.password === password)) return { success: false, error: "Credenciais inválidas" };
     localStorage.setItem("currentUserEmail", email);
     setUser({ email });
     return { success: true };
@@ -37,9 +30,5 @@ export const AuthProvider = ({ children }) => {
     setUser(null);
   };
 
-  return (
-    <AuthContext.Provider value={{ user, login, signup, logout }}>
-      {children}
-    </AuthContext.Provider>
-  );
+  return <AuthContext.Provider value={{ user, login, signup, logout }}>{children}</AuthContext.Provider>;
 };

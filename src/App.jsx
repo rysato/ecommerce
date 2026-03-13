@@ -1,13 +1,14 @@
 import { Routes, Route } from "react-router-dom";
-import Navbar from "./components/Navbar";
-import Home from "./pages/Home";
-import Auth from "./pages/Auth";
-import Checkout from "./pages/Checkout";
-import ProductDetails from "./pages/ProductDetails";
+import Navbar from "./components/Navbar.jsx";
+import Home from "./pages/Home.jsx";
+import Auth from "./pages/Auth.jsx";
+import Checkout from "./pages/Checkout.jsx";
+import ProductDetails from "./pages/ProductDetails.jsx";
+import "./App.css";
 
-function App() {
+export default function App() {
   return (
-    <div className="app">
+    <>
       <Navbar />
       <Routes>
         <Route path="/" element={<Home />} />
@@ -15,8 +16,6 @@ function App() {
         <Route path="/checkout" element={<Checkout />} />
         <Route path="/products/:id" element={<ProductDetails />} />
       </Routes>
-    </div>
+    </>
   );
 }
-
-export default App;
